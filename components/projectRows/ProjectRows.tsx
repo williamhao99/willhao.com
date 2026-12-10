@@ -51,7 +51,7 @@ export default function ProjectRows({ featured }: ProjectRowsProps) {
 
     let award = null;
     if (project.award) {
-      award = <div>{project.award}</div>;
+      award = <div className={ledger.award}>{project.award}</div>;
     }
 
     rows.push(

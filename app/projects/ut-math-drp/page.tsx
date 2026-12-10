@@ -76,9 +76,9 @@ export default function UTMathDRPPage() {
       <p>
         <strong>Abstract:</strong> Working from Nillsen's{" "}
         <em>Randomness and Recurrence in Dynamical Systems</em>, I presented a
-        proof sketch of Benford's Law using dynamical systems: leading digits
-        map to mantissas via <InlineMath math="\log_{10}," /> and Weyl
-        equidistribution on irrational circle rotations (Kronecker systems)
+        proof sketch of Benford's Law for powers of 2 using dynamical systems:
+        leading digits map to mantissas via <InlineMath math="\log_{10}," /> and
+        Weyl equidistribution on irrational circle rotations (Kronecker systems)
         yields the formula. I also studied recurrence (Poincaré, Kac), normal
         numbers, and ergodicity as the shared framework for
         &ldquo;random-looking&rdquo; digit behavior.
@@ -147,8 +147,10 @@ export default function UTMathDRPPage() {
         says such orbits are uniformly distributed. Since the orbit visits
         intervals in proportion to their length,{" "}
         <InlineMath math="P(\text{leading digit} = d) = \log_{10}(d+1) - \log_{10}(d) = \log_{10}\left(1 + \frac{1}{d}\right)\!," />{" "}
-        which is exactly Benford's Law. The same argument extends to any
-        multiplicatively growing sequence.
+        which is exactly Benford's Law. The same argument works for{" "}
+        <InlineMath math="a^n" /> whenever <InlineMath math="\log_{10}(a)" /> is
+        irrational. It fails for <InlineMath math="10^n," /> whose leading digit
+        is always 1.
       </p>
       <p>
         Intuitively, going from leading digit 1 to 2 requires doubling, while 8
@@ -190,9 +192,10 @@ export default function UTMathDRPPage() {
         infinitely often.
       </p>
       <p>
-        Kac's theorem quantifies the average return time: if{" "}
-        <InlineMath math="U" /> is a region within a space{" "}
-        <InlineMath math="S," /> the expected number of steps to return to{" "}
+        Kac's theorem quantifies the average return time: if the system is
+        ergodic and <InlineMath math="U" /> is a region within a space{" "}
+        <InlineMath math="S," /> then starting from a point in{" "}
+        <InlineMath math="U," /> the expected number of steps to return to{" "}
         <InlineMath math="U" /> is <InlineMath math="\mu(S)/\mu(U)," /> the
         ratio of total measure to the region's measure. If{" "}
         <InlineMath math="U" /> occupies 10% of the space, you return on average

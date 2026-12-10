@@ -32,6 +32,12 @@ export const projects: Project[] = [
     date: "Sep - Oct 2026",
   },
   {
+    title: "Flow Traders Ascent 2026",
+    description: "Python arbitrage bot built in a 3-day trading program",
+    date: "May 2026",
+    award: "1st Place in the Algorithmic Trading Competition",
+  },
+  {
     title: "GooseChase - HackHackGoose 2026",
     description: "AI running coach that reads your Strava history",
     link: "https://github.com/williamhao99/GooseChase-HackHackGoose2026",
@@ -48,8 +54,7 @@ export const projects: Project[] = [
     description: "Scan a barcode, get repair steps on your smart glasses",
     link: "https://github.com/williamhao99/marvis-hackMIT2025",
     date: "Sep 2025",
-    award: "1st Place - Mentra Track",
-    featured: true,
+    award: "1st Place in the Mentra Track",
   },
   {
     title: "UT Math Directed Reading Program",

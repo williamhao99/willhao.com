@@ -40,6 +40,10 @@ h1 + .block {
   color: var(--color-grey);
 }
 
+.award {
+  color: var(--color-award);
+}
+
 /* Whole row is clickable */
 .rowLink::after {
   content: "";
