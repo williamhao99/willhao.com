@@ -23,6 +23,7 @@ export const projects: Project[] = [
       "Mobile word game with timed matches against friends, and a custom Glicko-2-based rating system designed for it",
     link: "https://elo-boggle.pages.dev",
     date: "Since Oct 2026",
+    featured: true,
   },
   {
     title: "polymarket-watch",
@@ -61,6 +62,5 @@ export const projects: Project[] = [
     description: "Research on Benford's Law and ergodic theory",
     link: "/projects/ut-math-drp",
     date: "Jan - Apr 2025",
-    featured: true,
   },
 ];
