@@ -15,10 +15,22 @@
   width: calc(22 * var(--sprite-pixel));
 }
 
+.face {
+  fill: var(--color-knight);
+}
+
+.light {
+  fill: var(--color-knight-light);
+}
+
+.dark {
+  fill: var(--color-knight-dark);
+}
+
 .knight {
   width: calc(32 * var(--sprite-pixel));
   aspect-ratio: 1;
-  /* The sprite has one extra transparent pixel on the left. */
+  /* Sprite is empty 1 left */
   margin-inline-start: calc(-1 * var(--sprite-pixel));
   background: url("/favicons/hero-knight-32x32.png") center / contain no-repeat;
   image-rendering: pixelated;

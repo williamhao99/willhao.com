@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  // Keep the mobile footer reachable during local previews.
+  // Dev badge covers the mobile footer
   devIndicators: false,
   // Stop next dev from generating AGENTS.md
   agentRules: false,

@@ -66,7 +66,7 @@
   }
 }
 
-/* Text zoom can also leave too little space for the artist and status. */
+/* Large text */
 @container (width < 15em) {
   .by {
     flex-direction: column;

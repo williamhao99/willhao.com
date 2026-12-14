@@ -7,6 +7,9 @@
   --color-accent: #438dde;
   --color-live: #1db954;
   --color-award: #e0b54f;
+  --color-knight: #0055aa;
+  --color-knight-light: #1177cc;
+  --color-knight-dark: #004488;
   --color-line: rgba(255, 255, 255, 0.1);
 
   /* === Typography === */
@@ -117,7 +120,7 @@ body {
   text-underline-offset: var(--underline-offset);
 }
 
-/* Titles, section headings and entry subheadings */
+/* Headings */
 :where(h1, h2, h3, .subheading) {
   color: var(--color-heading);
   font-weight: var(--font-medium);

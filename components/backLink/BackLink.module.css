@@ -4,7 +4,6 @@
   display: grid;
   grid-auto-flow: column;
   column-gap: var(--space-6);
-  /* Center the row in the box, baseline-align arrow and label within it */
   align-content: center;
   align-items: baseline;
   font-size: var(--text-arrow);
@@ -16,7 +15,7 @@
 }
 
 .inline {
-  /* Extend the tap target into the margins without moving the footer. */
+  /* Tap target */
   height: calc(var(--text-body) * var(--leading-body) + 2 * var(--space-10));
   margin-block: calc(-1 * var(--space-10));
 }

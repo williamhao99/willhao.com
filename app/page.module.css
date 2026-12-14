@@ -32,7 +32,7 @@
   gap: var(--space-28);
 }
 
-/* Enlarge each tap target without moving the text. */
+/* Tap target */
 .links a {
   padding: var(--space-10) var(--space-6);
   margin: calc(-1 * var(--space-10)) calc(-1 * var(--space-6));
@@ -62,14 +62,14 @@
   }
 }
 
-/* Check the space left after page padding and the scrollbar. */
+/* Narrow header */
 @container (width < 20em) {
   .knightSlot {
     display: none;
   }
 }
 
-/* The larger heading and gaps need more room at high text zoom. */
+/* Large text */
 @media (width > 35em) {
   @container (width < 23em) {
     .knightSlot {
