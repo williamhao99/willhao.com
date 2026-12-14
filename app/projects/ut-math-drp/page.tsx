@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import "katex/dist/katex.min.css";
 import { InlineMath } from "react-katex";
 import BackLink from "@/components/backLink/BackLink";
+
+const BACK_LINK = {
+  href: "/projects",
+  label: "Back to projects",
+  destination: "Projects",
+};
 
 export const metadata: Metadata = {
   title: "Benford's Law and Ergodic Theory",
@@ -37,6 +42,7 @@ export default function UTMathDRPPage() {
       <li key={note.href}>
         <a
           href={note.href}
+          className="caption"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -52,10 +58,7 @@ export default function UTMathDRPPage() {
 
   return (
     <article className="prose">
-      <BackLink
-        href="/projects"
-        label="Back to projects"
-      />
+      <BackLink {...BACK_LINK} />
       <h1>Benford's Law and Ergodic Theory</h1>
       <p className="deck">
         Why does the digit 1 lead 30% of real-world numbers?
@@ -121,7 +124,7 @@ export default function UTMathDRPPage() {
         <InlineMath math="2^n = 10^k \cdot 10^{\{n \log_{10}(2)\}}," /> so{" "}
         <InlineMath math="m = 10^{\{n \log_{10}(2)\}}" />. The leading digit is{" "}
         <InlineMath math="d" /> iff <InlineMath math="m \in [d, d+1)," /> i.e.{" "}
-        <InlineMath math="\{n \log_{10}(2)\} \in [\log_{10}(d), \log_{10}(d+1))" />
+        <InlineMath math="\{n \log_{10}(2)\} \in [\log_{10}(d), \allowbreak \log_{10}(d+1))" />
         .
       </p>
       <p>
@@ -263,7 +266,10 @@ export default function UTMathDRPPage() {
       <ul>{notes}</ul>
 
       <nav className="back">
-        <Link href="/projects">← Projects</Link>
+        <BackLink
+          {...BACK_LINK}
+          variant="inline"
+        />
       </nav>
     </article>
   );

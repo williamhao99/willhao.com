@@ -50,16 +50,16 @@ export default function ChessWidget({ data }: ChessWidgetProps) {
         aria-hidden="true"
       >
         <span>
-          {rapidRating} <span className={ledger.unit}>rapid</span>
+          {rapidRating} <span className="caption">rapid</span>
         </span>
         <span>
-          {blitzRating} <span className={ledger.unit}>blitz</span>
+          {blitzRating} <span className="caption">blitz</span>
         </span>
         <span>
-          {bulletRating} <span className={ledger.unit}>bullet</span>
+          {bulletRating} <span className="caption">bullet</span>
         </span>
         <span>
-          {uscfRating} <span className={ledger.unit}>USCF</span>
+          {uscfRating} <span className="caption">USCF</span>
         </span>
       </span>
     </li>

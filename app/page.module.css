@@ -10,6 +10,7 @@
     (28 * var(--knight-pixel) - var(--name-cap) * var(--text-title)) / 2
   );
 
+  container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -29,7 +30,12 @@
   );
   display: flex;
   gap: var(--space-28);
-  color: var(--color-grey);
+}
+
+/* Enlarge each tap target without moving the text. */
+.links a {
+  padding: var(--space-10) var(--space-6);
+  margin: calc(-1 * var(--space-10)) calc(-1 * var(--space-6));
 }
 
 .knightSlot {
@@ -49,16 +55,25 @@
 }
 
 /* Mobile */
-@media (max-width: 35em) {
+@media (width <= 35em) {
   .front,
   .links {
     gap: var(--space-18);
   }
 }
 
-/* Under 360px */
-@media (max-width: 22.4375em) {
+/* Check the space left after page padding and the scrollbar. */
+@container (width < 20em) {
   .knightSlot {
     display: none;
+  }
+}
+
+/* The larger heading and gaps need more room at high text zoom. */
+@media (width > 35em) {
+  @container (width < 23em) {
+    .knightSlot {
+      display: none;
+    }
   }
 }

@@ -1,8 +1,9 @@
 :root {
   /* === Colors === */
   --color-background: #0b1224;
-  --color-ink: #eeeff0;
-  --color-grey: #9ca3af;
+  --color-heading: #eeeff0;
+  --color-body: #c3ccda;
+  --color-muted: #8391a7;
   --color-accent: #438dde;
   --color-live: #1db954;
   --color-award: #e0b54f;
@@ -14,9 +15,9 @@
   --font-serif-fallback: Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono-fallback: ui-monospace, "SF Mono", Menlo, monospace;
 
-  --text-small: 1.4rem;
+  --text-caption: 1.4rem;
   --text-body: 1.6rem;
-  --text-mid: 2rem;
+  --text-arrow: 2rem;
   --text-heading: 2.2rem;
   --text-title: 3.6rem;
 
@@ -25,6 +26,7 @@
 
   --leading-title: 1.2;
   --leading-snug: 1.35;
+  --leading-entry: 1.5;
   --leading-body: 1.625;
 
   --tracking-tight: -0.01em;
@@ -43,7 +45,7 @@
 
   /* === Layout === */
   --column: 68rem;
-  --rail: 14.4rem;
+  --rail: min(14.4rem, 40%);
   --page-top: var(--space-72);
   --page-pad: var(--space-24);
 
@@ -80,10 +82,11 @@ html {
 }
 
 body {
-  color: var(--color-ink);
+  color: var(--color-body);
   background-color: var(--color-background);
   font-family: var(--font-sans), var(--font-sans-fallback);
   font-size: var(--text-body);
+  font-weight: var(--font-normal);
   line-height: var(--leading-body);
   text-wrap: pretty;
   overflow-wrap: break-word;
@@ -106,10 +109,6 @@ body {
   transition: color var(--transition);
 }
 
-:where(a:hover) {
-  color: var(--color-accent);
-}
-
 /* Underlined links */
 :where(a[target="_blank"], a[href^="mailto:"], .prose p a, .prose li a) {
   text-decoration: underline;
@@ -118,23 +117,41 @@ body {
   text-underline-offset: var(--underline-offset);
 }
 
-:where(h1) {
-  font-family: var(--font-serif), var(--font-serif-fallback);
-  font-size: var(--text-title);
+/* Titles, section headings and entry subheadings */
+:where(h1, h2, h3, .subheading) {
+  color: var(--color-heading);
   font-weight: var(--font-medium);
-  line-height: var(--leading-title);
-  letter-spacing: var(--tracking-tight);
-  margin-bottom: var(--space-18);
   text-wrap: balance;
 }
 
-:where(h2) {
+:where(h1, h2:not(.subheading)) {
   font-family: var(--font-serif), var(--font-serif-fallback);
-  font-size: var(--text-heading);
-  font-weight: var(--font-medium);
-  line-height: var(--leading-snug);
   letter-spacing: var(--tracking-tight);
-  text-wrap: balance;
+}
+
+:where(h1) {
+  font-size: var(--text-title);
+  line-height: var(--leading-title);
+  margin-bottom: var(--space-18);
+}
+
+:where(h2:not(.subheading)) {
+  font-size: var(--text-heading);
+  line-height: var(--leading-snug);
+}
+
+:where(h3, .subheading) {
+  font-size: var(--text-body);
+}
+
+:where(.caption, .prose .meta, figcaption) {
+  color: var(--color-muted);
+  font-size: var(--text-caption);
+  font-weight: var(--font-normal);
+}
+
+:where(a:hover) {
+  color: var(--color-accent);
 }
 
 /* Page frame */
@@ -168,15 +185,10 @@ body {
 }
 
 .prose .deck {
-  font-size: var(--text-mid);
-  line-height: var(--leading-snug);
-  color: var(--color-grey);
   text-wrap: balance;
 }
 
 .prose .meta {
-  font-size: var(--text-small);
-  color: var(--color-grey);
   margin-bottom: var(--space-32);
 }
 
@@ -207,7 +219,6 @@ body {
 
 .prose .back {
   margin-top: var(--space-32);
-  color: var(--color-grey);
 }
 
 :where(.prose hr) {
@@ -228,7 +239,7 @@ body {
   border-left: var(--line-thin) solid var(--color-line);
   overflow-x: auto;
   font-family: var(--font-mono), var(--font-mono-fallback);
-  font-size: var(--text-small);
+  font-size: var(--text-caption);
 }
 
 :where(.prose pre code) {
@@ -246,8 +257,6 @@ body {
 }
 
 :where(.prose figcaption) {
-  font-size: var(--text-small);
-  color: var(--color-grey);
   margin-top: var(--space-10);
 }
 
@@ -262,7 +271,7 @@ body {
 }
 
 /* Mobile */
-@media (max-width: 35em) {
+@media (width <= 35em) {
   :root {
     --text-title: 3.2rem;
     --rail: min(11.6rem, 40%);

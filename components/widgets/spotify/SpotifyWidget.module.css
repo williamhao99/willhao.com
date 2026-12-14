@@ -1,5 +1,6 @@
 .track {
   position: relative;
+  container-type: inline-size;
   display: grid;
   justify-items: start;
 }
@@ -12,16 +13,16 @@
 }
 
 .title {
+  composes: subheading from global;
   max-width: 100%;
-  font-weight: var(--font-medium);
 }
 
 .by {
+  composes: caption from global;
   display: flex;
   column-gap: var(--space-24);
   min-width: 0;
   max-width: 100%;
-  color: var(--color-grey);
 }
 
 .status {
@@ -37,7 +38,7 @@
   height: var(--space-6);
   margin-right: var(--space-6);
   border-radius: 50%;
-  background: var(--color-grey);
+  background: var(--color-muted);
   vertical-align: middle;
 }
 
@@ -59,7 +60,14 @@
 }
 
 /* Mobile */
-@media (max-width: 35em) {
+@media (width <= 35em) {
+  .by {
+    flex-direction: column;
+  }
+}
+
+/* Text zoom can also leave too little space for the artist and status. */
+@container (width < 15em) {
   .by {
     flex-direction: column;
   }

@@ -1,29 +1,53 @@
-.back {
-  --back-width: var(--space-40);
+.top,
+.inline {
+  width: max-content;
+  display: grid;
+  grid-auto-flow: column;
+  column-gap: var(--space-6);
+  /* Center the row in the box, baseline-align arrow and label within it */
+  align-content: center;
+  align-items: baseline;
+  font-size: var(--text-arrow);
+  line-height: 1;
+}
+
+.destination {
+  font-size: var(--text-body);
+}
+
+.inline {
+  /* Extend the tap target into the margins without moving the footer. */
+  height: calc(var(--text-body) * var(--leading-body) + 2 * var(--space-10));
+  margin-block: calc(-1 * var(--space-10));
+}
+
+.top {
   --back-height: calc(var(--text-title) * var(--leading-title));
+  --back-width: var(--space-40);
 
   position: absolute;
   top: calc(var(--page-top) - var(--space-6));
   left: calc(var(--page-pad) - var(--back-width) - var(--space-10));
-  width: var(--back-width);
+  min-width: var(--back-width);
   height: var(--back-height);
-  display: flex;
-  align-items: center;
   justify-content: center;
-  font-size: var(--text-mid);
-  line-height: 1;
-  color: var(--color-grey);
+  outline-offset: calc(-1 * var(--focus-ring-width));
 }
 
-.back:hover {
-  color: var(--color-accent);
+.top .destination {
+  display: none;
 }
 
 /* Narrow screens */
-@media (max-width: 50em) {
-  .back {
+@media (width <= 50em) {
+  .top {
     top: calc((var(--page-top) - var(--back-height)) / 2);
     left: var(--page-pad);
-    justify-content: flex-start;
+    justify-content: start;
+    outline-offset: var(--line-thin);
+  }
+
+  .top .destination {
+    display: inline;
   }
 }

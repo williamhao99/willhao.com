@@ -52,16 +52,16 @@ export default function OsuWidget({ data }: OsuWidgetProps) {
         aria-hidden="true"
       >
         <span>
-          {rankDisplay} <span className={ledger.unit}>rank</span>
+          {rankDisplay} <span className="caption">rank</span>
         </span>
         <span>
-          {peakDisplay} <span className={ledger.unit}>peak</span>
+          {peakDisplay} <span className="caption">peak</span>
         </span>
         <span>
-          {ppDisplay} <span className={ledger.unit}>pp</span>
+          {ppDisplay} <span className="caption">pp</span>
         </span>
         <span>
-          {playTimeDisplay} <span className={ledger.unit}>hours</span>
+          {playTimeDisplay} <span className="caption">hours</span>
         </span>
       </span>
     </li>

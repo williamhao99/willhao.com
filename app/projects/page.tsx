@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import BackLink from "@/components/backLink/BackLink";
+import BackLink, { HOME_LINK } from "@/components/backLink/BackLink";
 import Ledger from "@/components/ledger/Ledger";
 import ProjectRows from "@/components/projectRows/ProjectRows";
 
@@ -18,10 +18,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <BackLink
-        href="/"
-        label="Back to home"
-      />
+      <BackLink {...HOME_LINK} />
       <h1>Projects</h1>
       <Ledger>
         <ProjectRows />

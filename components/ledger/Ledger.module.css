@@ -11,12 +11,14 @@ h1 + .block {
 }
 
 .ledger {
+  container-type: inline-size;
   display: grid;
   row-gap: var(--space-10);
 }
 
 .loose {
   row-gap: var(--space-18);
+  line-height: var(--leading-entry);
 }
 
 .row {
@@ -27,17 +29,17 @@ h1 + .block {
 }
 
 .when {
+  composes: caption from global;
   justify-self: start;
-  color: var(--color-grey);
   font-variant-numeric: tabular-nums;
 }
 
-.name {
-  font-weight: var(--font-medium);
+.loose .when {
+  padding-inline-end: var(--space-6);
 }
 
-.detail {
-  color: var(--color-grey);
+.loose .rowLink:focus-visible {
+  outline-offset: var(--line-thin);
 }
 
 .award {
@@ -52,14 +54,10 @@ h1 + .block {
   z-index: 1;
 }
 
-a.when:hover {
-  color: var(--color-accent);
-}
-
 .mark {
   margin-left: var(--mark-gap);
   font-weight: var(--font-normal);
-  color: var(--color-grey);
+  color: var(--color-muted);
   transition: color var(--transition);
 }
 
@@ -74,17 +72,9 @@ a.when:hover {
   font-variant-numeric: tabular-nums;
 }
 
-.unit {
-  color: var(--color-grey);
-}
-
-@media (max-width: 35em) {
+@media (width <= 35em) {
   .ledger {
     row-gap: var(--space-18);
-  }
-
-  .when {
-    font-size: var(--text-small);
   }
 
   /* 34% stops a third column */
@@ -95,5 +85,12 @@ a.when:hover {
       minmax(min(100%, max(6.25em, 34%)), 1fr)
     );
     column-gap: 0;
+  }
+}
+
+/* At high text zoom, let dates wrap above the entry before they overlap. */
+@container (width < 10em) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

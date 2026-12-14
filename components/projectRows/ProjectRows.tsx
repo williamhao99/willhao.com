@@ -8,16 +8,13 @@ interface ProjectRowsProps {
 }
 
 function renderName(project: Project) {
-  if (!project.link) {
-    return <span className={ledger.name}>{project.title}</span>;
-  }
+  if (!project.link) return project.title;
 
-  const className = ledger.name + " " + ledger.rowLink;
   if (project.link.startsWith("/")) {
     return (
       <Link
         href={project.link}
-        className={className}
+        className={ledger.rowLink}
       >
         {project.title}
         <span
@@ -32,7 +29,7 @@ function renderName(project: Project) {
   return (
     <a
       href={project.link}
-      className={className}
+      className={ledger.rowLink}
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -43,6 +40,9 @@ function renderName(project: Project) {
 }
 
 export default function ProjectRows({ featured }: ProjectRowsProps) {
+  let Heading: "h2" | "h3" = "h2";
+  if (featured) Heading = "h3";
+
   const rows = [];
   for (let i = 0; i < projects.length; i++) {
     const project = projects[i];
@@ -61,8 +61,8 @@ export default function ProjectRows({ featured }: ProjectRowsProps) {
       >
         <span className={ledger.when}>{project.date}</span>
         <div>
-          {renderName(project)}
-          <div className={ledger.detail}>{project.description}</div>
+          <Heading className="subheading">{renderName(project)}</Heading>
+          <p>{project.description}</p>
           {award}
         </div>
       </li>,

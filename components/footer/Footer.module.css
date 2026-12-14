@@ -1,14 +1,14 @@
 .footer {
+  composes: caption from global;
   display: grid;
   row-gap: var(--space-6);
   margin-top: var(--space-32);
   padding-bottom: var(--page-top);
-  font-size: var(--text-small);
-  color: var(--color-grey);
 }
 
 .email {
   justify-self: start;
+  overflow-wrap: anywhere;
 }
 
 .row,

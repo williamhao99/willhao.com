@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import BackLink from "@/components/backLink/BackLink";
+import BackLink, { HOME_LINK } from "@/components/backLink/BackLink";
 import Ledger from "@/components/ledger/Ledger";
 import { blogPosts } from "@/app/blog/blogs";
 import ledger from "@/components/ledger/Ledger.module.css";
-import status from "@/app/status.module.css";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -23,7 +22,7 @@ if (blogPosts.length === 0) {
 }
 
 export default function BlogPage() {
-  let content = <p className={status.message}>Nothing here yet.</p>;
+  let content = <p>Nothing here yet.</p>;
   if (blogPosts.length > 0) {
     const rows = [];
     for (let i = 0; i < blogPosts.length; i++) {
@@ -37,19 +36,21 @@ export default function BlogPage() {
         >
           <span className={ledger.when}>{post.date}</span>
           <div>
-            <Link
-              href={post.link}
-              className={ledger.name + " " + ledger.rowLink}
-            >
-              {post.title}
-              <span
-                className={ledger.mark}
-                aria-hidden="true"
+            <h2 className="subheading">
+              <Link
+                href={post.link}
+                className={ledger.rowLink}
               >
-                →
-              </span>
-            </Link>
-            <div className={ledger.detail}>{post.excerpt}</div>
+                {post.title}
+                <span
+                  className={ledger.mark}
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+              </Link>
+            </h2>
+            <p>{post.excerpt}</p>
           </div>
         </li>,
       );
@@ -59,10 +60,7 @@ export default function BlogPage() {
 
   return (
     <>
-      <BackLink
-        href="/"
-        label="Back to home"
-      />
+      <BackLink {...HOME_LINK} />
       <h1>Blog</h1>
       {content}
     </>

@@ -73,15 +73,15 @@ export default function Home() {
         <li className={ledger.row}>
           <span className={ledger.when}>Summer 2027</span>
           <div>
-            <span className={ledger.name}>Optiver</span>
-            <div className={ledger.detail}>Quantitative Trading Intern</div>
+            <h3>Optiver</h3>
+            <p>Quantitative Trading Intern</p>
           </div>
         </li>
         <li className={ledger.row}>
           <span className={ledger.when}>Jun - Aug 2026</span>
           <div>
-            <span className={ledger.name}>Citi</span>
-            <div className={ledger.detail}>Software Engineering Intern</div>
+            <h3>Citi</h3>
+            <p>Software Engineering Intern</p>
           </div>
         </li>
       </Ledger>

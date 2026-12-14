@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import BackLink from "@/components/backLink/BackLink";
+import BackLink, { HOME_LINK } from "@/components/backLink/BackLink";
 import styles from "./status.module.css";
 
 export default function Error({ retry }: { retry: () => void }) {
@@ -9,12 +9,7 @@ export default function Error({ retry }: { retry: () => void }) {
 
   let back = null;
   if (pathname !== "/") {
-    back = (
-      <BackLink
-        href="/"
-        label="Back to home"
-      />
-    );
+    back = <BackLink {...HOME_LINK} />;
   }
 
   return (

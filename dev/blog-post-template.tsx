@@ -2,9 +2,14 @@
 
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import BackLink from "@/components/backLink/BackLink";
 import CodeBlock from "@/components/codeBlock/CodeBlock";
+
+const BACK_LINK = {
+  href: "/blog",
+  label: "Back to blog",
+  destination: "Blog",
+};
 
 export const metadata: Metadata = {
   title: "Post Title",
@@ -22,10 +27,7 @@ export const metadata: Metadata = {
 export default function PostNamePage() {
   return (
     <article className="prose">
-      <BackLink
-        href="/blog"
-        label="Back to blog"
-      />
+      <BackLink {...BACK_LINK} />
 
       <h1>Post Title</h1>
       <p className="deck">Subtitle or one-line deck describing the post.</p>
@@ -79,7 +81,10 @@ export default function PostNamePage() {
       */}
 
       <nav className="back">
-        <Link href="/blog">← Blog</Link>
+        <BackLink
+          {...BACK_LINK}
+          variant="inline"
+        />
       </nav>
     </article>
   );

@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import BackLink from "@/components/backLink/BackLink";
 import CodeBlock from "@/components/codeBlock/CodeBlock";
+
+const BACK_LINK = {
+  href: "/blog",
+  label: "Back to blog",
+  destination: "Blog",
+};
 
 const CODE =
   "function greet(name: string): string {\n" +
@@ -26,10 +31,7 @@ export const metadata: Metadata = {
 export default function HelloWorldPage() {
   return (
     <article className="prose">
-      <BackLink
-        href="/blog"
-        label="Back to blog"
-      />
+      <BackLink {...BACK_LINK} />
 
       <h1>Hello, world</h1>
       <p className="deck">Test blog</p>
@@ -46,7 +48,10 @@ export default function HelloWorldPage() {
       />
 
       <nav className="back">
-        <Link href="/blog">← Blog</Link>
+        <BackLink
+          {...BACK_LINK}
+          variant="inline"
+        />
       </nav>
     </article>
   );
