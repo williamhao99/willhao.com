@@ -31,9 +31,10 @@ next-env.d.ts
 ehthumbs.db
 Thumbs.db
 
-# Claude Code agents
-.claude/
-CLAUDE.md
+# Claude Code
+.claude/*
+!.claude/settings.json
+!.claude/skills/
 CLAUDE-*.md
 
 # Temporary stash folder
@@ -41,6 +42,3 @@ temp-stash/
 
 # tsc build info
 tsconfig.tsbuildinfo
-
-# Local docs (not for GitHub)
-docs/
