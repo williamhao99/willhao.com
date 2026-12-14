@@ -61,4 +61,12 @@ const nextConfig = {
   },
 };
 
+// Reusing the Windows dev cache can trigger a reload loop.
+if (process.platform === "win32" && process.env.NODE_ENV === "development") {
+  nextConfig.experimental = {
+    ...nextConfig.experimental,
+    turbopackFileSystemCacheForDev: false,
+  };
+}
+
 module.exports = nextConfig;

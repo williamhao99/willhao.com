@@ -2,6 +2,11 @@ import ViewCounter from "@/components/viewCounter/ViewCounter";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
+  let viewCounter = null;
+  if (process.env.NODE_ENV === "production") {
+    viewCounter = <ViewCounter />;
+  }
+
   return (
     <footer className={styles.footer}>
       <a
@@ -29,7 +34,7 @@ export default function Footer() {
             <span className="visually-hidden"> (opens in new tab)</span>
           </a>
         </div>
-        <ViewCounter />
+        {viewCounter}
       </div>
     </footer>
   );

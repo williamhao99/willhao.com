@@ -54,10 +54,6 @@ export async function POST(
     return Response.json({ error: "Invalid slug" }, { status: 400 });
   }
 
-  if (process.env.NODE_ENV === "development") {
-    return GET(request, context);
-  }
-
   const views = await incrementViews(slug);
   if (views === null) {
     return new Response(null, { status: 503 });

@@ -8,7 +8,14 @@ export default defineConfig([
       "react/no-unescaped-entities": "off",
     },
   },
-  // House conventions (see CLAUDE.md)
+  // ImageResponse renders a PNG.
+  {
+    files: ["**/opengraph-image.tsx"],
+    rules: {
+      "@next/next/no-img-element": "off",
+    },
+  },
+  // House conventions (see AGENTS.md)
   {
     files: ["**/*.ts", "**/*.tsx"],
     rules: {

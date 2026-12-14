@@ -1,8 +1,9 @@
 import Script from "next/script";
 
-const GATag = process.env.GA_MEASUREMENT_ID;
-
 export default function GoogleAnalytics() {
+  if (process.env.NODE_ENV !== "production") return null;
+
+  const GATag = process.env.GA_MEASUREMENT_ID;
   if (!GATag) {
     console.warn(
       "Google Analytics: GA_MEASUREMENT_ID is not set in environment variables",

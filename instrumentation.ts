@@ -13,15 +13,15 @@ export async function register() {
       };
     });
 
-    setInterval(spotify.fetchSpotifyData, 2 * 1000);
     setInterval(chess.fetchChessStats, 60 * 1000);
-    setInterval(osu.fetchOsuStats, 60 * 1000);
+    const warmup = [chess.fetchChessStats()];
 
-    // Warm caches
-    await Promise.allSettled([
-      spotify.fetchSpotifyData(),
-      chess.fetchChessStats(),
-      osu.fetchOsuStats(),
-    ]);
+    if (process.env.NODE_ENV === "production") {
+      setInterval(spotify.fetchSpotifyData, 2 * 1000);
+      setInterval(osu.fetchOsuStats, 60 * 1000);
+      warmup.push(spotify.fetchSpotifyData(), osu.fetchOsuStats());
+    }
+
+    await Promise.allSettled(warmup);
   }
 }

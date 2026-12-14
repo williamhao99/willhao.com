@@ -7,6 +7,7 @@ let warnedMissingConfig = false;
 
 // Lazy init - null when creds are missing
 export function getDb(): Database | null {
+  if (process.env.NODE_ENV !== "production") return null;
   if (database) {
     return database;
   }
